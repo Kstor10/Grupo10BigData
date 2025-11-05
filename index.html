@@ -1,64 +1,824 @@
 <!DOCTYPE HTML>
-<html lang="ES">
+<html lang="ES" class="scroll-smooth">
 <head>
-<title > NOTION GRUPO 10 </title>
-<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<META name="viewport" content="width=device-width, initial-scale=1.0"> 
-<link rel="stylesheet" type="text/css" href="css/main.css">
+<title>NOTION GRUPO 10</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#0f172a',
+          secondary: '#1e293b',
+          accent: '#3b82f6',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Custom animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+</style>
 </head>
-<body>
-<header><img srcset="resources/banner1920.png 1920w, 
-../resources/banner1200.png 1200w, 
-../resources/banner992.png 992w" 
-sizes="(min-width:1200px) 1920px, 
-(min-width:1024px) 1200px, 
-(min-width:480px) 992px"
-src="resources/banner992.png" alt="Notion Grupo 10">
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+
+<!-- Header moderno compacto y horizontal -->
+<header class="sticky top-0 z-50 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 shadow-2xl">
+  <div class="relative overflow-hidden">
+    <!-- Efectos de fondo animados -->
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-400/20 via-purple-400/20 to-pink-400/20"></div>
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yLjIxLTEuNzktNC00LTRzLTQgMS43OS00IDQgMS43OSA0IDQgNCA0LTEuNzkgNC00em0wLTMwYzAtMi4yMS0xLjc5LTQtNC00cy00IDEuNzktNCA0IDEuNzkgNCA0IDQgNC0xLjc5IDQtNHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-20"></div>
+    
+    <!-- Contenido del header - más compacto -->
+    <div class="relative px-6 py-3 md:py-4">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between gap-6">
+          <!-- Lado izquierdo: Grupo 10 -->
+          <div class="flex items-center gap-3">
+            <span class="text-2xl animate-pulse">🚀</span>
+            <h1 class="text-2xl md:text-3xl lg:text-4xl font-black text-white tracking-tight">
+              <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-purple-100">
+                Grupo 10
+              </span>
+            </h1>
+          </div>
+          
+          <!-- Centro: Separador -->
+          <div class="hidden md:block h-8 w-px bg-white/30"></div>
+          
+          <!-- Lado derecho: Reto y descripción -->
+          <div class="flex items-center gap-4">
+            <p class="text-lg md:text-2xl lg:text-3xl font-bold text-white/95 tracking-wide whitespace-nowrap">
+              Reto Big Data
+            </p>
+            <div class="hidden lg:block h-6 w-px bg-white/30"></div>
+            <p class="hidden lg:block text-xs text-blue-100 font-medium tracking-wider uppercase whitespace-nowrap">
+              AWS Cloud • Midterm 2025
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Borde inferior con gradiente -->
+    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600"></div>
+  </div>
 </header>
 
-<aside>
-<ul>
-<LI><a href="sec/sec1.html">Ejercicio #1: Preguntas</a></LI>
-<LI><a href="sec/sec2.html">Ejercicio #2: Creación de un servidor web</a></LI>
-<LI><a href="sec/sec3.html">Ejercicio #3: Balanceo y autoscaling</a></LI>
-<LI><a href="sec/sec4.html">Ejercicio #4: Explora AWS Educate</a></LI>
-</ul>
+<!-- Contenedor principal con Grid moderno -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+    
+    <!-- Sidebar moderno con sticky -->
+    <aside class="lg:col-span-1">
+      <nav class="sticky top-40 bg-white rounded-2xl shadow-xl p-6 border border-blue-100 fade-in">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 pb-3 border-b-2 border-blue-500">
+          📚 Navegación
+        </h2>
+        <ul class="space-y-2">
+          <li>
+            <a href="#inicio" class="group flex items-center px-4 py-3 text-gray-700 rounded-xl hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-500 hover:text-white transition-all duration-300 hover:shadow-lg hover:scale-105">
+              <span class="mr-3">🏠</span>
+              <span class="font-medium">Inicio</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec1" class="group flex items-center px-4 py-3 text-gray-700 rounded-xl hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-500 hover:text-white transition-all duration-300 hover:shadow-lg hover:scale-105">
+              <span class="mr-3">❓</span>
+              <span class="font-medium">Ejercicio #1</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec2" class="group flex items-center px-4 py-3 text-gray-700 rounded-xl hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-500 hover:text-white transition-all duration-300 hover:shadow-lg hover:scale-105">
+              <span class="mr-3">🖥️</span>
+              <span class="font-medium">Ejercicio #2</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec3" class="group flex items-center px-4 py-3 text-gray-700 rounded-xl hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-500 hover:text-white transition-all duration-300 hover:shadow-lg hover:scale-105">
+              <span class="mr-3">⚖️</span>
+              <span class="font-medium">Ejercicio #3</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec4" class="group flex items-center px-4 py-3 text-gray-700 rounded-xl hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-500 hover:text-white transition-all duration-300 hover:shadow-lg hover:scale-105">
+              <span class="mr-3">🎓</span>
+              <span class="font-medium">Ejercicio #4</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
 
-</aside>
+    <!-- Contenido principal -->
+    <main class="lg:col-span-3 space-y-12">
 
+      <!-- SECCIÓN INICIO -->
+      <article id="inicio" class="bg-white rounded-2xl shadow-xl p-8 border border-blue-100 fade-in scroll-mt-40">
+        <div class="text-center mb-8">
+          <h1 class="text-5xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-4">
+            MIDTERM GRUPO 10
+          </h1>
+          <div class="h-1 w-32 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto rounded-full mb-6"></div>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Bienvenido a la documentación del proyecto AWS del Grupo 10. Navega por las secciones usando el menú lateral.
+          </p>
+        </div>
+      </article>
 
-<section>
+      <!-- SECCIÓN 1: PREGUNTAS -->
+      <article id="sec1" class="bg-white rounded-2xl shadow-xl p-8 border border-blue-100 fade-in scroll-mt-40">
+        <div class="mb-8">
+          <h2 class="text-4xl font-bold text-gray-900 mb-2">
+            📋 EJERCICIO #1: PREGUNTAS
+          </h2>
+          <div class="h-1 w-24 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"></div>
+        </div>
 
-<div class="title" style="text-align:center;margin-left:0%; margin-right:34%; margin-bottom: 10%;padding:0%; width:85%; height:85%; display:block; font-size: 32px;" ><b>MIDTERM GRUPO10</b>
+        <div class="prose max-w-none">
+          <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+            <span class="bg-blue-100 text-blue-600 rounded-lg px-3 py-1 mr-3">📊</span>
+            TABLA DE DEFINICIONES DE SERVICIOS
+          </h3>
+          
+          <div class="grid gap-4 mb-8">
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-xl border-l-4 border-blue-500">
+              <strong class="text-blue-700">RDS:</strong> Motor de Base de Datos SQL. Necesario si se requiere mysql (para un sitio LAMP por ejemplo)
+            </div>
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-xl border-l-4 border-blue-500">
+              <strong class="text-blue-700">EC2:</strong> Servicio básico de la nube AWS. En EC2 se crean las máquinas virtuales en la nube. Permite su creación de forma rápida. Además, si la máquina virtual se queda corta, se puede reescalar añadiendo más potencia fácilmente
+            </div>
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-xl border-l-4 border-blue-500">
+              <strong class="text-blue-700">S3:</strong> Servicio de almacenamiento en nube, puede ser usado para copias de seguridad a un coste no excesivo.
+            </div>
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-xl border-l-4 border-blue-500">
+              <strong class="text-blue-700">EBS:</strong> Sistema de almacenamiento virtualizado (disco duro), destinado principalmente a alojar el sistema operativo y las propias bases de datos.
+            </div>
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-xl border-l-4 border-blue-500">
+              <strong class="text-blue-700">DynamoDB:</strong> Motor de Base de Datos no SQL, necesario si se necesita usar un motor no SQL como Mongodb
+            </div>
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-xl border-l-4 border-blue-500">
+              <strong class="text-blue-700">CloudFront:</strong> Servicio de caché, para acelerar la transferencia de datos. Situados en puntos de acceso más rápidos. Es el clásico de los viejos tiempos rockeros de "pongo en RAM aquello que en disco me tarda días en leer" pero aplicado a la red.
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+            <span class="bg-indigo-100 text-indigo-600 rounded-lg px-3 py-1 mr-3">⚡</span>
+            SERVICIOS EXTRA
+          </h3>
+          
+          <div class="grid gap-4 mb-8">
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-xl border-l-4 border-indigo-500">
+              <strong class="text-indigo-700">AWS WAF:</strong> Cortafuegos de aplicación. Permite hacer filtrado de tráfico para tratar de evitar las insidiosas inyecciones de SQL que permiten el volcado de toda (o una parte de) la base de datos y de vulnerabilidades cross site scripting como las utilizadas para inyectar código html o javascript en comentarios de foros para ser ejecutados en el navegador del cliente. Como siempre, programar bien es lo ideal, pero la seguridad es como la cebolla, cuantas más capas tenga, más llorará el atacante.
+            </div>
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-xl border-l-4 border-indigo-500">
+              <strong class="text-indigo-700">Amazon EKS:</strong> Contenedores individuales o en clusters usando, entre otros, espacios de nombres, para confinamiento de servicios (como Docker). Un servicio, un "kubernete"
+            </div>
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-xl border-l-4 border-indigo-500">
+              <strong class="text-indigo-700">AWS Lambda:</strong> Codificador de vídeo, útil para optimización de recursos como reducción de ancho de banda consumido. Al reducir el tamaño del vídeo manteniendo una calidad aceptable se reduce el ancho de banda necesario para enviarlo a los clientes.
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+            <span class="bg-green-100 text-green-600 rounded-lg px-3 py-1 mr-3">🏗️</span>
+            ESCENARIO AWS
+          </h3>
+          
+          <div class="bg-gray-50 p-6 rounded-xl shadow-inner mb-6">
+            <img src="resources/escenario_aws.png" alt="escenario_aws" class="w-full rounded-lg shadow-lg border-2 border-gray-200">
+          </div>
+
+          <div class="space-y-6">
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-xl">
+              <h4 class="text-lg font-bold text-yellow-900 mb-2">¿Están todos los servicios correctamente ubicados?</h4>
+              <p class="text-gray-700">No, no lo están si lo que se pretende es que cada uno haga una consulta a su propia base de datos por motivo de balanceo. Las dos zonas hacen la consulta a la base de datos maestra, que es replicada en la esclava y solo por motivos de redundancia, no por balanceo de carga y la imagen aparentemente indica que la zona B solo debe acceder a la base de datos esclava</p>
+            </div>
+
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-6 rounded-xl">
+              <h4 class="text-lg font-bold text-blue-900 mb-2">¿Por qué no se usa EC2 y se usa ECS? ¿Diferencias?</h4>
+              <p class="text-gray-700 mb-3">La diferencia principal es el uso de contenedores (estilo docker) al uso de máquinas virtuales completas. El ECS es básicamente un "Platform As A Service" mientras que el EC2 es un "Infraestructure As A Service". Es decir, ECS entrega contenedores listos para usar, como por ejemplo un sistema LAMP, EC2 entrega el "hardware" virtualizado para realizar la instalación del sistema operativo requerido.</p>
+              <p class="text-gray-700 mb-3">Existen otras diferencias fundamentales, típicamente EC2 usa virtualización por hardware, en la que la máquina virtual corre su propio núcleo "guest", dicha virtualización se ha visto concretamente afectada por las vulnerabilidades spectre de los micros intel, amd y algunos ARM. ECS normalmente usa espacios de nombres, compartiendo el núcleo del anfitrión que si bien es igualmente vulnerable a algunas vulnerabilidades SPECTRE no se ve afectada por las que sufre la virtualización</p>
+              <p class="text-gray-700">Normalmente, los contenedores suelen usar menos recursos que las máquinas completas y comparten todos los recursos del host anfitrión aunque se le limiten (a EC2 se le asigna por ejemplo con una cantidad de memoria RAM usable por el sistema operativo "GUEST")</p>
+            </div>
+
+            <div class="bg-green-50 border-l-4 border-green-400 p-6 rounded-xl">
+              <h4 class="text-lg font-bold text-green-900 mb-2">¿Cuántas redes privadas hay?</h4>
+              <p class="text-gray-700">Tres. La VPC interna de AWS donde se albergan los contendores y bases de datos, la VPC de auditoría y la VPN destinada a la conexión del contratante de la infraestructura.</p>
+            </div>
+
+            <div class="bg-purple-50 border-l-4 border-purple-400 p-6 rounded-xl">
+              <h4 class="text-lg font-bold text-purple-900 mb-2">¿En cuántos CPDs se ubica el servicio?</h4>
+              <p class="text-gray-700">Aparentemente en dos, uno disponible a la zona A y otro a la B.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECCIÓN 2: SERVIDOR WEB -->
+      <article id="sec2" class="bg-white rounded-2xl shadow-xl p-8 border border-blue-100 fade-in scroll-mt-40">
+        <div class="mb-8">
+          <h2 class="text-4xl font-bold text-gray-900 mb-2">
+            🖥️ EJERCICIO #2: CREACIÓN DE UN SERVIDOR WEB
+          </h2>
+          <div class="h-1 w-24 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"></div>
+        </div>
+
+        <div class="prose max-w-none space-y-8">
+          <h3 class="text-3xl font-bold text-gray-800 mb-6">PRIMER SERVIDOR WEB EN AWS</h3>
+
+          <!-- CS01 -->
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-200">
+            <h4 class="text-xl font-bold text-blue-900 mb-4 flex items-center">
+              <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">1</span>
+              [CS01] Instancia EC2 con protección contra terminación habilitada
+            </h4>
+            
+            <div class="mb-4">
+              <img src="resources/sec2/p1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700 mb-2">Pantalla EC2 → Instances → Web Server (Details) mostrando:</p>
+              <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                <li><strong>Instance state: Running</strong></li>
+                <li><strong>Status checks: 2/2 checks passed</strong></li>
+                <li><strong>Instance type: t2.micro</strong> (antes del reescalado)</li>
+                <li><strong>Termination protection: Enabled</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">🔧 Cómo se hizo:</p>
+              <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                <li><strong>Launch instances con Amazon Linux 2023</strong>, tipo <strong>t2.micro</strong> y VPC/Subred pública del lab.</li>
+                <li>En <strong>Advanced details</strong>, activé <strong>Termination protection</strong>.</li>
+                <li>Esperé a que la instancia pasara a <strong>Running</strong> y <strong>2/2 check</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <ul class="list-disc list-inside text-green-800 space-y-1 ml-4">
+                <li>Demuestra que la instancia está <strong>sana y operativa</strong>.</li>
+                <li>La <strong>protección contra terminación</strong> evita borrados accidentales; es buena práctica operativa y criterio de evaluación</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CS02 -->
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-200">
+            <h4 class="text-xl font-bold text-blue-900 mb-4 flex items-center">
+              <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">2</span>
+              [CS02] Página web "Hello From Your WebServer!" accesible
+            </h4>
+            
+            <div class="mb-4">
+              <img src="resources/sec2/p3.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">El navegador cargando http://44.204.177.149 de la instancia con el mensaje <strong>"Hello From Your Web Server!"</strong> (URL visible en la barra).</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">🔧 Cómo se hizo:</p>
+              <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                <li>En <strong>Advanced details → User data</strong> ejecuté un script que instala y arranca <strong>Apache (httpd)</strong> y crea /var/www/html/index.html.</li>
+                <li>En el <strong>Security Group</strong> asocié regla <strong>Inbound: HTTP (80) → 0.0.0.0/0</strong>.</li>
+                <li>Copié la <strong>Public IPv4 address</strong> desde la pestaña <strong>Details</strong> y la abrí en el navegador.</li>
+              </ul>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">Verifica <strong>conectividad extremo a extremo</strong> (Internet → ALB/SG/VPC → EC2) y que el bootstrap (cloud-init) configuró el servicio correctamente.</p>
+            </div>
+          </div>
+
+          <!-- CS03 -->
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-200">
+            <h4 class="text-xl font-bold text-blue-900 mb-4 flex items-center">
+              <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">3</span>
+              [CS03] Monitoreo de la instancia (CloudWatch)
+            </h4>
+            
+            <div class="space-y-4 mb-4">
+              <img src="resources/sec2/p4.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec2/p5.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec2/p5_2.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">Pestaña <strong>Monitoring</strong> de la instancia con gráficas (por ejemplo, <strong>CPUUtilization, NetworkIn/Out</strong>) y <strong>StatusCheckFailed = 0</strong>.</p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <ul class="list-disc list-inside text-green-800 space-y-1 ml-4">
+                <li><strong>Aporta observabilidad:</strong> consumo de CPU, tráfico, salud.</li>
+                <li>Es clave para <strong>diagnóstico</strong> sin SSH y base para alertas/escalado.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CS04 -->
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-200">
+            <h4 class="text-xl font-bold text-blue-900 mb-4 flex items-center">
+              <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">4</span>
+              [CS04] Grupo de seguridad permitiendo HTTP
+            </h4>
+            
+            <div class="mb-4">
+              <img src="resources/sec2/p5_3.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700 mb-2">En <strong>EC2 → Security Groups → Web Server security group → Inbound rules:</strong></p>
+              <ul class="list-disc list-inside text-gray-700 ml-4">
+                <li><strong>HTTP / TCP / Port 80 / Source: 0.0.0.0/0</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">El <strong>Security Group</strong> actúa como <strong>firewall</strong>. Esta regla es imprescindible para que el servidor web sea accesible desde Internet y demuestra control de <strong>seguridad de red</strong> en AWS.</p>
+            </div>
+          </div>
+
+          <!-- CS05 -->
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-200">
+            <h4 class="text-xl font-bold text-blue-900 mb-4 flex items-center">
+              <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">5</span>
+              [CS05] Reescalado (antes y después)
+            </h4>
+            
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <p class="text-sm font-semibold text-gray-600 mb-2">Antes:</p>
+                <img src="resources/sec2/p7_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-gray-600 mb-2">Después:</p>
+                <img src="resources/sec2/p7_2.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <img src="resources/sec2/p11.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec2/p12.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec2/p13.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mt-4 mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700 mb-2"><strong>Antes:</strong> Instance type: t2.micro, Storage: 8 GiB</p>
+              <p class="text-gray-700"><strong>Después:</strong> Instance type: t2.small, Storage: 10 GiB</p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <ul class="list-disc list-inside text-green-800 space-y-1 ml-4">
+                <li>Evidencia <strong>right-sizing</strong>: ajustar cómputo y almacenamiento a la demanda.</li>
+                <li>Muestra que conoces el <strong>ciclo seguro de cambios</strong> (parar, modificar, arrancar) sin perder datos (EBS persiste)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECCIÓN 3: BALANCEO Y AUTOSCALING -->
+      <article id="sec3" class="bg-white rounded-2xl shadow-xl p-8 border border-blue-100 fade-in scroll-mt-40">
+        <div class="mb-8">
+          <h2 class="text-4xl font-bold text-gray-900 mb-2">
+            ⚖️ EJERCICIO #3: BALANCEO Y AUTOSCALING
+          </h2>
+          <div class="h-1 w-24 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"></div>
+        </div>
+
+        <div class="prose max-w-none space-y-8">
+          <!-- CS01 -->
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200">
+            <h4 class="text-xl font-bold text-purple-900 mb-4 flex items-center">
+              <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">1</span>
+              [CS01] Captura de la creación de la AMI
+            </h4>
+            
+            <div class="space-y-4 mb-4">
+              <img src="resources/sec3/1_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec3/2_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec3/2_2.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">Imagen de la AMI creada a partir del servidor web base (Web Server), con su AMI ID, nombre y Estado: <strong>available</strong></p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">Una AMI estandariza el servidor web (Apache + página de prueba) y permite lanzar instancias idénticas en Auto Scaling, garantizando consistencia y homogeneidad en los despliegues</p>
+            </div>
+          </div>
+
+          <!-- CS02 -->
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200">
+            <h4 class="text-xl font-bold text-purple-900 mb-4 flex items-center">
+              <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">2</span>
+              [CS02] Captura de la infraestructura VPC creada
+            </h4>
+            
+            <div class="space-y-4 mb-4">
+              <img src="resources/sec3/3_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec3/5_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">La <strong>VPC de laboratorio</strong> (Lab VPC) con <strong>sus subredes en dos AZ</strong> (públicas para el ALB y privadas para las instancias del ASG), <strong>pasarela</strong> asociada y <strong>tablas de rutas</strong> aplicadas.</p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">La separación <strong>pública/privada</strong> y el enrutado correcto aseguran que el <strong>ALB</strong> reciba tráfico de Internet mientras las instancias del <strong>ASG</strong> quedan aisladas, mejorando seguridad y disponibilidad multi-AZ.</p>
+            </div>
+          </div>
+
+          <!-- CS03 -->
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200">
+            <h4 class="text-xl font-bold text-purple-900 mb-4 flex items-center">
+              <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">3</span>
+              [CS03] Captura del ELB creado
+            </h4>
+            
+            <div class="space-y-4 mb-4">
+              <img src="resources/sec3/6_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec3/6_2.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700 mb-2">El <strong>Application Load Balancer</strong> LabELB con:</p>
+              <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                <li><strong>Listener HTTP:80 → Target Group</strong> LabGroup.</li>
+                <li><strong>Mapping</strong> a dos <strong>subredes públicas</strong> (multi-AZ).</li>
+                <li><strong>Security Group Web</strong> (HTTP 80 abierto).</li>
+              </ul>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">El ALB distribuye el tráfico entrante entre múltiples instancias, habilitando <strong>escalado horizontal y alta disponibilidad</strong> sin exponer directamente las instancias del ASG.</p>
+            </div>
+          </div>
+
+          <!-- CS04 -->
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200">
+            <h4 class="text-xl font-bold text-purple-900 mb-4 flex items-center">
+              <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">4</span>
+              [CS04] Captura del autoscaling creado
+            </h4>
+            
+            <div class="space-y-4 mb-4">
+              <img src="resources/sec3/8_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec3/9_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec3/9_2.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec3/10_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700 mb-2">El <strong>Auto Scaling Group</strong> (Lab Auto Scaling group) con:</p>
+              <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                <li><strong>Desired/Min/Max</strong> (p. ej., 2 / 2 / 6).</li>
+                <li><strong>Launch template/config</strong> basada en la <strong>AMI</strong> del [CS01].</li>
+                <li><strong>Subredes privadas</strong> (multi-AZ).</li>
+                <li><strong>Target tracking policy</strong> (CPU objetivo) o las políticas dinámicas configuradas.</li>
+              </ul>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">El ASG mantiene el <strong>número deseado</strong> de instancias y escala automáticamente según la carga, asegurando <strong>resiliencia, coste eficiente y consistencia</strong> gracias a la AMI.</p>
+            </div>
+          </div>
+
+          <!-- CS05 -->
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200">
+            <h4 class="text-xl font-bold text-purple-900 mb-4 flex items-center">
+              <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">5</span>
+              [CS05] Captura de las alarmas en Cloudwatch
+            </h4>
+            
+            <div class="mb-4">
+              <img src="resources/sec3/11_1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700 mb-2">En <strong>CloudWatch → Alarms</strong> aparecen <strong>dos alarmas "TargetTracking-…"</strong> asociadas al ASG:</p>
+              <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                <li>Una para <strong>scale-out</strong> (CPU por encima del objetivo).</li>
+                <li>Otra para <strong>scale-in</strong> (CPU por debajo del objetivo).</li>
+              </ul>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">Estas alarmas son el <strong>gatillo</strong> del escalado: cuando la CPU supera/baja del objetivo, el ASG añade o retira instancias. Validan que la <strong>observabilidad y el escalado reactivo</strong> están configurados correctamente.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECCIÓN 4: AWS EDUCATE -->
+      <article id="sec4" class="bg-white rounded-2xl shadow-xl p-8 border border-blue-100 fade-in scroll-mt-40">
+        <div class="mb-8">
+          <h2 class="text-4xl font-bold text-gray-900 mb-2">
+            🎓 EJERCICIO #4: EXPLORA AWS EDUCATE
+          </h2>
+          <div class="h-1 w-24 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"></div>
+        </div>
+
+        <div class="prose max-w-none space-y-8">
+          <!-- CS01 -->
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+            <h4 class="text-xl font-bold text-green-900 mb-4 flex items-center">
+              <span class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">1</span>
+              [CS01] Inicio del lab y acceso a la consola
+            </h4>
+            
+            <div class="mb-4">
+              <img src="resources/sec4/1.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <p class="text-sm text-gray-600 mt-2">Acceso a la consola (Start Lab → AWS Console) timer y estado en verde</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">El lab iniciado con el temporizador activo y el enlace AWS habilitado.</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">🔧 Cómo se hizo:</p>
+              <p class="text-gray-700">Start Lab → esperar icono verde → AWS (abre la consola).</p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">Garantiza credenciales temporales válidas y entorno de laboratorio.</p>
+            </div>
+          </div>
+
+          <!-- CS02 -->
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+            <h4 class="text-xl font-bold text-green-900 mb-4 flex items-center">
+              <span class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">2</span>
+              [CS02] Security Group para la base de datos
+            </h4>
+            
+            <div class="mb-4">
+              <img src="resources/sec4/2.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <p class="text-sm text-gray-600 mt-2">Creación del SG (Security Group) en VPC con los campos exactos.</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">SG DB Security Group con regla 3306 desde Web Security Group.</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">🔧 Cómo se hizo:</p>
+              <p class="text-gray-700"><strong>VPC → Security groups → Create security group</strong> y añadir regla inbound MySQL 3306 desde Web Security Group.</p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">Autoriza solo al servidor web del lab a conectarse a MySQL (principio de mínimo privilegio).</p>
+            </div>
+          </div>
+
+          <!-- CS03 -->
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+            <h4 class="text-xl font-bold text-green-900 mb-4 flex items-center">
+              <span class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">3</span>
+              [CS03] Captura de la infraestructura VPC creada
+            </h4>
+            
+            <div class="mb-4">
+              <img src="resources/sec4/3.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <p class="text-sm text-gray-600 mt-2">Formulario de <strong>Create DB Subnet Group</strong> con <strong>selección de subredes/AZ</strong>.</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">DB-Subnet-Group con subredes en dos AZ (1a y 1b).</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">🔧 Cómo se hizo:</p>
+              <p class="text-gray-700"><strong>RDS → Subnet groups → Create DB Subnet Group</strong> y añadir subredes de Lab VPC.</p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">RDS requiere al menos dos AZ para alta disponibilidad (Multi-AZ).</p>
+            </div>
+          </div>
+
+          <!-- CS04 -->
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+            <h4 class="text-xl font-bold text-green-900 mb-4 flex items-center">
+              <span class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">4</span>
+              [CS04] Configuración del RDS MySQL
+            </h4>
+            
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+              <img src="resources/sec4/4.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec4/5.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec4/6.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec4/7.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec4/8.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <img src="resources/sec4/9.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">⚙️ Parámetros:</p>
+              <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                <li><strong>Engine:</strong> MySQL — <strong>Template:</strong> Dev/Test</li>
+                <li><strong>Availability and durability:</strong> Multi-AZ DB instance</li>
+                <li><strong>DB instance identifier:</strong> lab-db</li>
+                <li><strong>Master username:</strong> main — <strong>Master password:</strong> lab-password (y confirmación)</li>
+                <li><strong>DB instance class:</strong> Burstable classes → db.t3.micro</li>
+                <li><strong>Storage:</strong> General Purpose (SSD) — <strong>Allocated storage:</strong> 20</li>
+                <li><strong>Connectivity: VPC:</strong> Lab VPC — <strong>Existing VPC security groups:</strong> seleccionar <strong>DB Security Group</strong> y <strong>deseleccionar</strong> default</li>
+                <li><strong>Monitoring → Additional configuration: desmarcar</strong> <em>Enable Enhanced monitoring</em></li>
+                <li><strong>Additional configuration: Initial database name:</strong> lab — <strong>desmarcar</strong> <em>Enable automatic backups</em> y <em>Enable encryption</em></li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">Configuración de lab-db como <strong>MySQL Multi-AZ</strong> con plantilla Dev/Test.</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">🔧 Cómo se hizo:</p>
+              <p class="text-gray-700"><strong>RDS → Databases → Create database</strong> con los parámetros anteriores.</p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">Multi-AZ replica sincrónicamente para alta disponibilidad; quitamos backups/monitoring para acelerar el despliegue (solo en el lab).</p>
+            </div>
+          </div>
+
+          <!-- CS05 -->
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+            <h4 class="text-xl font-bold text-green-900 mb-4 flex items-center">
+              <span class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">5</span>
+              [CS05] RDS en creación y Endpoint
+            </h4>
+            
+            <div class="space-y-4 mb-4">
+              <img src="resources/sec4/10.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">lab-db status <strong>Available</strong> y el Endpoint copiado.</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">🔧 Cómo se hizo:</p>
+              <p class="text-gray-700"><strong>RDS → Databases → lab-db</strong>; copiar <em>Endpoint</em></p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg mb-4">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">El <strong>Endpoint</strong> es la dirección para que la app web se conecte a MySQL.</p>
+            </div>
+
+            <!-- CS05.5 Corregir SG -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg mt-4">
+              <p class="font-semibold text-yellow-900 mb-2">⚠️ CS05.5 - Corregir SG en RDS:</p>
+              <p class="text-gray-700 mb-2">Me daba error al iniciar la app y era que tenía mal puesto el SG, lo he cambiado a DB Security Group</p>
+              <img src="resources/sec4/11.png" class="w-full rounded-xl shadow-lg border-2 border-white mt-2">
+              <div class="mt-3">
+                <p class="font-semibold text-gray-800 mb-1">✅ Qué se ve:</p>
+                <p class="text-gray-700 mb-2">Cambio a <strong>DB Security Group</strong> adjunto a lab-db, inbound MySQL 3306 desde Web Security Group.</p>
+                <p class="font-semibold text-gray-800 mb-1">💡 Por qué importa:</p>
+                <p class="text-gray-700">Forzado de conectividad segura Web→DB. El SG de RDS define <strong>qué entra a la DB.</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CS06 -->
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+            <h4 class="text-xl font-bold text-green-900 mb-4 flex items-center">
+              <span class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">6</span>
+              [CS06] Configurar conexión RDS en la app (formulario "RDS")
+            </h4>
+            
+            <div class="mb-4">
+              <img src="resources/sec4/12.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              <p class="text-sm text-gray-600 mt-2">Formulario "RDS" con los datos rellenos justo antes de enviar.</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">⚙️ Parámetros:</p>
+              <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                <li><strong>Endpoint:</strong> lab-db.c22szwraoesv.us-east-1.rds.amazonaws.com</li>
+                <li><strong>Database:</strong> lab</li>
+                <li><strong>Username:</strong> main</li>
+                <li><strong>Password:</strong> lab-password</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">✅ Qué se ve:</p>
+              <p class="text-gray-700">Credenciales y base de datos inicial configuradas para conectar con lab-db.</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg mb-4">
+              <p class="font-semibold text-gray-800 mb-2">🔧 Cómo se hizo:</p>
+              <p class="text-gray-700">En la app, pestaña RDS → rellenar campos → <strong>Submit.</strong></p>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="font-semibold text-green-900 mb-2">💡 Por qué importa:</p>
+              <p class="text-green-800">Establece la conexión de la app con MySQL en RDS.</p>
+            </div>
+          </div>
+
+          <!-- CS07-09 -->
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+            <h4 class="text-xl font-bold text-green-900 mb-4 flex items-center">
+              <span class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">7-9</span>
+              [CS07-09] Address Book funcional
+            </h4>
+            
+            <div class="space-y-4">
+              <div>
+                <p class="font-semibold text-gray-700 mb-2">[CS07] Address Book funcional</p>
+                <img src="resources/sec4/13.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              </div>
+              <div>
+                <p class="font-semibold text-gray-700 mb-2">[CS08] Confirmación de creación de nuevos Contactos</p>
+                <img src="resources/sec4/14.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              </div>
+              <div>
+                <p class="font-semibold text-gray-700 mb-2">[CS09] Borrado de contacto - Alberto Dávalos</p>
+                <img src="resources/sec4/15.png" class="w-full rounded-xl shadow-lg border-2 border-white">
+              </div>
+            </div>
+
+            <div class="bg-green-100 p-4 rounded-lg mt-4">
+              <p class="font-semibold text-green-900 mb-2">💡 Resultado:</p>
+              <p class="text-green-800">Aplicación web completamente funcional con conexión a RDS, permitiendo crear, leer y eliminar contactos.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
 </div>
 
-
-<article>
-<div class="pmulti"></div>
-
-<div class="pmulti"></div>
-
-
-</article>
-
-</section>
-
-
-<footer class="footer"> 
-<div class="copyright"> 
-<p></p>Powered by SHTMLF (Stupid HTML Framework).<p>
-No gif images were harmed during the creation of this 
-webpage.<p>
-Copyright ©  2009-2025 
-Javier Juan Martínez Cabezón<p>
-AWS Content: Copyright © 2025 Grupo10<p>
-Alberto Dávalos, Javier Juan Martínez Cabezón<p>
-Some pics from Lasalle<p>
-Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3<p> published by the Free Software Foundation; with no Invariant Sections, and with no Front-Cover Texts, and with no Back-Cover Texts.  Full text of the license is at <a href=" https://www.gnu.org/licenses/fdl-1.3.html">GNU site</a>
-
-</div>
-<p></p>
-<p></p>
+<!-- Footer moderno -->
+<footer class="bg-gradient-to-r from-slate-900 to-blue-900 text-white mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center space-y-4">
+      <p class="text-lg font-semibold">Powered by SHTMLF (Stupid HTML Framework)</p>
+      <p class="text-sm text-gray-300">No gif images were harmed during the creation of this webpage.</p>
+      <div class="border-t border-gray-700 pt-6 mt-6 text-sm text-gray-400 space-y-2">
+        <p>Copyright © 2009-2025 Javier Juan Martínez Cabezón</p>
+        <p>AWS Content: Copyright © 2025 Grupo10</p>
+        <p>Alberto Dávalos, Javier Juan Martínez Cabezón</p>
+        <p class="text-xs">Some pics from Lasalle</p>
+        <p class="text-xs">
+          Permission is granted to copy, distribute and/or modify this document under the terms of the 
+          <a href="https://www.gnu.org/licenses/fdl-1.3.html" class="text-blue-400 hover:text-blue-300 underline">
+            GNU Free Documentation License, Version 1.3
+          </a>
+          published by the Free Software Foundation; with no Invariant Sections, and with no Front-Cover Texts, and with no Back-Cover Texts.
+        </p>
+      </div>
+    </div>
+  </div>
 </footer>
+
 </body>
 </html>
